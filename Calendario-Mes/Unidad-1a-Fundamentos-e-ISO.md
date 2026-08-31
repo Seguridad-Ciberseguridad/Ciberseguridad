@@ -1,9 +1,17 @@
 # Mes 1 — Calendario diario, fuentes y prácticas
 
-> Complemento operativo de [Plan-4-Meses-Ciberseguridad.md](Plan-4-Meses-Ciberseguridad.md).
+> Complemento operativo de [Plan-4-Meses-Ciberseguridad.md](../Plan-4-Meses-Ciberseguridad.md).
 > El plan dice *qué* hay que saber. Este documento dice *qué toca hoy, de dónde sacarlo y qué código escribir*.
+> **Unidad 1** de la pista de teoría — índice completo en [Overview-Teoria.md](Overview-Teoria.md).
 >
-> Inicio del plan: **2026-08-11 (martes)** · Este documento: **2026-08-20 (jueves)** · Cierre del Mes 1: **2026-09-10**
+> **Replanteado el 2026-08-25:**
+> - **Ritmo: 1 h/día · lunes a sábado · domingo descanso fijo.** Este documento es la pista de **teoría**; la práctica va en paralelo lun–vie a 2 h/día en [HTB-Plan](../HTB-Plan/HTB-Plan-Overview.md).
+> - Todas las fechas verificadas contra el calendario real.
+> - **Retirada la extensión de Cloud Security** que este documento tenía: ahora la cubre el HTB-Plan (Fases 3 y 4) con laboratorios reales, y mantenerla aquí duplicaba ~70% del contenido.
+>
+> ISO 27001, ISO 27002/Anexo A y Auditoría/certificación tienen **5 días cada uno** — son los temas más densos de la unidad.
+>
+> Este tramo: **25 ago – 1 sep** · Cierre de la Unidad 1: **29 de septiembre** → la [Unidad 2](Unidad-2-SOC-y-DFIR.md) arranca el **30 de septiembre**.
 
 ---
 
@@ -151,52 +159,44 @@ IBM Think · Cloudflare Learning Center · Fortinet Cyberglossary · CrowdStrike
 
 ---
 
-## PARTE 4 — Calendario diario hasta el 10 de septiembre
+## PARTE 4 — Calendario diario (tramo 25 ago – 1 sep)
 
-> **Formato de cada día:** 1 tema · 2–3 fuentes · 1 práctica.
-> Si un día se cae, **no lo recuperes acumulando**: sáltalo y sigue el calendario. Perder un tema es mejor que perder el ritmo.
+> **Formato de cada día:** 1 tema · 1 laboratorio corto · **1 hora**.
+> **Lunes a sábado · domingo descanso fijo.**
+> Si un día se cae, **no lo recuperes acumulando**: sáltalo y sigue el calendario.
+>
+> Los días del 20 al 24 de agosto (CIA/AAA, vocabulario del riesgo, principios de diseño + montaje de Kali, y las cláusulas 4–5 de ISO 27001) se dan por cubiertos. Este calendario retoma desde el 25.
 
-### SEMANA 2 (resto) — Fundamentos y las cuatro ISO
+### Cómo leer la columna 🧪 Laboratorio
 
-| Día | Tema | Fuentes | Práctica / código |
-|---|---|---|---|
-| **Jue 20 ago** | Tríada CIA + autenticidad, no repudio, trazabilidad. AAA | Anderson cap. 1 · INCIBE "Glosario de términos" · IBM (10 min) | Para cada propiedad, escribe **un incidente real** que la rompió. Ejemplo: disponibilidad → DDoS a Dyn 2016 |
-| **Vie 21 ago** | Vocabulario del riesgo: activo, amenaza, vulnerabilidad, impacto, riesgo, riesgo residual, control | NIST SP 800-30 §2 · MAGERIT v3 Libro I, cap. 3 | Clasifica 20 elementos de tu propia casa/PC en las 6 categorías. Es el ejercicio que más se falla |
-| **Sáb 22 ago** | Principios: defensa en profundidad, mínimo privilegio, Zero Trust, superficie de ataque | Anderson cap. 1 · NIST CSF 2.0 (visión general) | **Laboratorio:** instalar VirtualBox + Extension Pack, importar **Kali**, red *Solo anfitrión*, **snapshot limpio** |
-| **Dom 23 ago** | ISO 27001: qué es un SGSI, estructura de la norma, cláusulas 4–10, ciclo PDCA | ISO27001security.com (sección 27001) · Advisera "ISO 27001 explained" | Dibuja el PDCA con **2 actividades reales por fase**. A mano, sin copiar |
-| **Lun 24 ago** | ISO 27002: Anexo A, los 4 temas de controles (organizativos, personas, físicos, tecnológicos), 93 controles | ISO27001security.com (mapeo 2013→2022) · CIS Controls v8 para comparar | Elige **5 controles** del Anexo A y escribe cómo se implementarían en una pyme de 15 personas |
+Cada día trae un laboratorio **corto y aplicable** (15–30 min) que hace tangible la teoría del día. Son de nivel medio-profesional, no ejercicios de juguete — pero tampoco son los laboratorios pesados del [HTB-Plan](../HTB-Plan/HTB-Plan-Overview.md), que van aparte a 2 h/día.
 
-### SEMANA 3 — Riesgo y criptografía
+| Icono | Tipo |
+|---|---|
+| 🐍 | Python |
+| 🔁 | Automatización con n8n |
+| 🐧 | Linux / terminal |
+| 📊 | Datos, documento estructurado o diagrama como código |
+| 📧 | Envío por Gmail |
+| 🔧 | Herramienta / laboratorio con VMs |
 
-| Día | Tema | Fuentes | Práctica / código |
-|---|---|---|---|
-| **Mar 25 ago** | ISO 27005: el proceso completo de gestión del riesgo | ISO27001security.com (27005) · NIST SP 800-30 §3 | Dibuja el flujo: contexto → identificación → análisis → evaluación → tratamiento → aceptación → comunicación → seguimiento |
-| **Mié 26 ago** | ISO 27032 + panorama de marcos: dónde encaja cada uno (ISO, NIST, CIS, ENS) | ISO.org (resumen 27032) · CCN-STIC 800 (ENS) | Tabla comparativa de 4 marcos: alcance, certificable, obligatorio, país |
-| **Jue 27 ago** | Riesgo cualitativo vs cuantitativo. **SLE, ARO, ALE**. Matrices de calor | NIST SP 800-30 apéndices · MAGERIT Libro II (catálogo) | 🐍 **`riesgo.py`** — lee un CSV de activos y calcula el nivel de riesgo; genera un mapa de calor con `pandas` + `matplotlib` |
-| **Vie 28 ago** | Hashing: funciones resumen, efecto avalancha, colisiones, **salt**, bcrypt/argon2 | Anderson cap. 5 (Cryptography) · CryptoHack sección *Hashes* | 🐍 **`hash_lab.py`** — `hashlib` para el efecto avalancha; compara tiempo de verificación SHA-256 vs bcrypt vs argon2 |
-| **Sáb 29 ago** | Cifrado simétrico vs asimétrico. AES, RSA, intercambio de claves, firma digital | Anderson cap. 5 · Cloudflare Learning Center (TLS/PKI) | 🐍 **`crypto_lab.py`** — César y XOR a mano, luego AES-GCM con `pycryptodome`. Y en Kali: generar par de claves **GPG**, cifrar y firmar un fichero |
-| **Dom 30 ago** | Vulnerabilidades: **CVE, CWE, CVSS, NVD**, ciclo de vida de un parche | nvd.nist.gov · first.org/cvss/calculator | 🐍 **`cve_watch.py`** — consulta la **API de NVD** por producto y filtra CVE con CVSS ≥ 7.0 |
-| **Lun 31 ago** | **Repaso de la semana** + ampliación de laboratorio | Tus propios apuntes | **Laboratorio:** añadir **Windows 10** víctima (ISO oficial, 90 días), red aislada, snapshot. Ejecutar `nmap -sV` desde Kali contra ella |
+### ISO 27001 a fondo — tramo restante (25–27 ago)
 
-### SEMANA 4 — Controles, auditoría y arranque del entregable
+| Día | Fecha | Módulo | 🧪 Laboratorio | Fuente | Objetivo |
+|---|---|---|---|---|---|
+| 1 | **Mar 25 ago** | Planificación: tratamiento de riesgos y objetivos de seguridad (cláusula 6) | 📊🐍 **LAB-01 · Objetivos SMART validados** — define 3 objetivos en un YAML y escribe un validador que compruebe que cada uno tenga métrica, umbral y plazo | ISO27001security.com · NIST SP 800-30 §1 | Un objetivo sin métrica no es un objetivo — el validador te obliga a verlo |
+| 2 | **Mié 26 ago** | Soporte y operación: recursos, competencia, control operacional (cláusulas 7–8) | 📊 **LAB-02 · Matriz de competencias** — CSV de roles × competencias de seguridad requeridas, con nivel exigido por rol | ISO27001security.com | Traducir "competencia" (cláusula 7.2) a algo medible y auditable |
+| 3 | **Jue 27 ago** | Evaluación del desempeño y mejora: auditoría interna, revisión por la dirección (cláusulas 9–10) + ciclo PDCA | 📊 **LAB-03 · PDCA como código** — diagrama Mermaid del ciclo con 2 actividades reales por fase, versionado en Git | ISO27001security.com · Advisera | Documentación versionada, no un dibujo suelto — así se gestiona un SGSI real |
 
-| Día | Tema | Fuentes | Práctica / código |
-|---|---|---|---|
-| **Mar 1 sep** | Controles organizativos y de personas (Anexo A temas 5 y 6) | ISO 27002 vía ISO27001security · INCIBE "Políticas de seguridad para la pyme" | Redacta **una política** real de 1 página (contraseñas o uso aceptable) |
-| **Mié 2 sep** | Controles físicos y tecnológicos (temas 7 y 8). Preventivo / detectivo / correctivo | ISO27001security · CIS Controls v8 | Clasifica 15 controles conocidos en las 3 categorías. ¿Un backup es preventivo o correctivo? |
-| **Jue 3 sep** | Certificación y auditoría: fases 1 y 2, no conformidades mayores/menores, ciclo de 3 años, auditoría interna | Advisera (proceso de certificación) · un informe de auditoría público | Lee un informe de auditoría real y lista **3 no conformidades** y su causa raíz |
-| **Vie 4 sep** | Documentación del SGSI: alcance, política, inventario de activos, **SoA** | ISO27001security (plantilla de SoA) · Advisera | Descarga una plantilla de SoA y **entiende cada columna** antes de rellenar nada |
-| **Sáb 5 sep** | 📦 **ENTREGABLE 1/4** — define la empresa ficticia e inventaria **10 activos** con valoración CID | MAGERIT Libro II (tipos de activo) | Tabla: activo · tipo · propietario · valoración C/I/D (1–5) |
-| **Dom 6 sep** | 📦 **ENTREGABLE 2/4** — amenazas y vulnerabilidades por activo | MAGERIT Libro II (catálogo de amenazas) · ENISA Threat Landscape | 2–3 amenazas por activo, con la vulnerabilidad que las habilita |
-| **Lun 7 sep** | 📦 **ENTREGABLE 3/4** — probabilidad × impacto, matriz de riesgo y tratamiento | NIST SP 800-30 · tu `riesgo.py` del 27 de agosto | Riesgo inherente → tratamiento (mitigar/aceptar/transferir/evitar) → riesgo residual |
+### ISO 27002 / Anexo A a fondo (28 ago – 1 sep, 4 días)
 
-### CIERRE — Entregable y evaluación
-
-| Día | Tema | Práctica |
-|---|---|---|
-| **Mar 8 sep** | 📦 **ENTREGABLE 4/4** — mini **Declaración de Aplicabilidad** | 15–20 controles del Anexo A: aplicable sí/no, **justificación de las exclusiones**, estado |
-| **Mié 9 sep** | **Caso Equifax (2017)** con lente ISO | Descompón activo/amenaza/vulnerabilidad/impacto · identifica el control del Anexo A que falló · ¿habría bastado un SGSI certificado? |
-| **Jue 10 sep** | **Examen final de Unidad 1** + portfolio | Claude te examina sin apuntes · subir a GitHub el entregable y los 4 scripts con su README |
+| Día | Fecha | Módulo | 🧪 Laboratorio | Fuente | Objetivo |
+|---|---|---|---|---|---|
+| 4 | **Vie 28 ago** | Panorama del Anexo A: estructura, 4 temas, 93 controles | 🐍 **LAB-04 · Parser del Anexo A** — carga los 93 controles en un CSV y genera el conteo por tema con `pandas` | ISO27001security.com (mapeo 2013→2022) | Tener el Anexo A como dato consultable, no como PDF — lo usarás toda la unidad |
+| 5 | **Sáb 29 ago** | Controles organizativos (tema 5, ~37 controles — los más numerosos) | 🐍 **LAB-05 · Checklist generado** — script que filtra el CSV por tema 5 y genera un checklist Markdown con columna de estado | ISO27001security.com · CIS Controls v8 | Automatizar la generación de checklists — base del SoA del día 23 |
+| — | *Dom 30 ago* | 🛌 Descanso | — | — | — |
+| 6 | **Lun 31 ago** | Controles de personas (tema 6) | 🔁 **LAB-06 · Onboarding seguro en n8n** — flujo que simula el alta de un empleado: crear cuenta → asignar formación → registrar NDA → notificar | ISO27001security.com | Ver un control de personas como un **proceso automatizable**, no como un párrafo de norma |
+| 7 | **Mar 1 sep** | Controles físicos (tema 7) | 🐍 **LAB-07 · Detector de accesos anómalos** — parsea un log de accesos físicos y marca entradas fuera de horario o sin salida registrada | ISO27001security.com | Un control físico también genera logs — y esos logs se analizan igual que los digitales |
 
 ---
 
@@ -232,25 +232,25 @@ Tienes apuntes de **n8n**, **GitHub Actions** y **gitleaks** en [Seguridad_de_Si
 
 ## PARTE 6 — Rutina diaria y reglas
 
-### Reparto de las 12–15 h semanales (del plan)
+### Reparto del tiempo (replanteado el 2026-08-25)
 
-| Bloque | Horas/semana |
-|---|---|
-| Teoría + apuntes propios | 4 h |
-| Práctica en plataformas | 5 h |
-| Laboratorio propio con VMs | 4 h |
-| Documentación / portfolio | 2 h |
+| Pista | Días | Tiempo/día | Total semanal |
+|---|---|---|---|
+| **Teoría** (esta pista) | Lun–Sáb | **1 h** | 6 h |
+| [HTB-Plan](../HTB-Plan/HTB-Plan-Overview.md) (práctica) | Lun–Vie | 2 h | 10 h |
+| **Total** | | **3 h lun–vie · 1 h sáb** | **16 h/semana** |
 
-### Sesión tipo de 2 horas
+### Sesión tipo de 1 hora
 
 ```
-00:00–00:10   Repaso relámpago del tema de ayer, de memoria
-00:10–00:20   Nivel 1 — definición rápida (glosario)
-00:20–00:50   Nivel 2 — fuente autoritativa (norma / NIST / Anderson)
-00:50–01:30   Nivel 3 — práctica: script, comando o laboratorio
-01:30–01:50   Nivel 4 — apuntes propios SIN mirar nada
-01:50–02:00   Nivel 4 — Claude te examina sobre lo escrito
+00:00–00:05   Repaso relámpago del tema de ayer, de memoria
+00:05–00:30   Nivel 2 — fuente autoritativa (norma / NIST / Anderson)
+00:30–00:45   Nivel 3 — práctica corta o ejercicio del día
+00:45–00:57   Nivel 4 — apuntes propios SIN mirar nada
+00:57–01:00   Nivel 4 — pregunta de control sobre lo escrito
 ```
+
+**Qué cambió al pasar de 2 h a 1 h:** se elimina el Nivel 1 (glosario de fabricante) — ya estaba marcado como el prescindible en la Parte 2 — y la práctica se acorta, porque el laboratorio pesado ahora vive en el HTB-Plan. El Nivel 4 sigue siendo innegociable.
 
 ### Reglas no negociables
 
@@ -260,30 +260,16 @@ Tienes apuntes de **n8n**, **GitHub Actions** y **gitleaks** en [Seguridad_de_Si
 4. **Laboratorio siempre en red *Solo anfitrión*** y con snapshot limpio antes de cada práctica.
 5. **Todo script acaba en GitHub** con un README que explique el concepto de seguridad que ilustra.
 
-### Registro de progreso
+### Registro de progreso (tramo 25 ago – 1 sep)
 
-- [ ] Jue 20 — CIA + AAA
-- [ ] Vie 21 — Vocabulario del riesgo
-- [ ] Sáb 22 — Principios de diseño + **VirtualBox y Kali montados**
-- [ ] Dom 23 — ISO 27001 + PDCA
-- [ ] Lun 24 — ISO 27002 + Anexo A
-- [ ] Mar 25 — ISO 27005
-- [ ] Mié 26 — ISO 27032 + panorama de marcos
-- [ ] Jue 27 — Riesgo cuantitativo · 🐍 `riesgo.py`
-- [ ] Vie 28 — Hashing · 🐍 `hash_lab.py`
-- [ ] Sáb 29 — Cifrado · 🐍 `crypto_lab.py` + GPG
-- [ ] Dom 30 — CVE/CVSS · 🐍 `cve_watch.py`
-- [ ] Lun 31 — Repaso + **Windows 10 víctima montado**
-- [ ] Mar 1 — Controles organizativos y de personas
-- [ ] Mié 2 — Controles físicos y tecnológicos
-- [ ] Jue 3 — Auditoría y certificación
-- [ ] Vie 4 — Documentación del SGSI y SoA
-- [ ] Sáb 5 — 📦 Entregable: inventario de activos
-- [ ] Dom 6 — 📦 Entregable: amenazas y vulnerabilidades
-- [ ] Lun 7 — 📦 Entregable: matriz de riesgo y tratamiento
-- [ ] Mar 8 — 📦 Entregable: mini SoA
-- [ ] Mié 9 — Caso Equifax
-- [ ] Jue 10 — **Examen final de Unidad 1** + portfolio en GitHub
+- [x] Jue 20 – Lun 24 ago — CIA/AAA, vocabulario del riesgo, principios + Kali, ISO 27001 cláusulas 4–5
+- [ ] Mar 25 ago — ISO 27001 cláusula 6 · **LAB-01** Objetivos SMART validados
+- [ ] Mié 26 ago — ISO 27001 cláusulas 7–8 · **LAB-02** Matriz de competencias
+- [ ] Jue 27 ago — ISO 27001 cláusulas 9–10 + PDCA · **LAB-03** PDCA como código
+- [ ] Vie 28 ago — Anexo A: panorama · **LAB-04** Parser del Anexo A
+- [ ] Sáb 29 ago — Anexo A: organizativos · **LAB-05** Checklist generado
+- [ ] Lun 31 ago — Anexo A: personas · **LAB-06** Onboarding seguro en n8n
+- [ ] Mar 1 sep — Anexo A: físicos · **LAB-07** Detector de accesos anómalos → **tramo completo**
 
 ---
 
@@ -300,4 +286,20 @@ Antes de este calendario cubriste, a partir del glosario de IBM: **huella digita
 
 ---
 
-*Documento creado el 2026-08-20 como complemento operativo del plan de 4 meses.*
+## Progresión de calendario por mes
+
+El día a día completo de la Unidad 1 (fundamentos + ISO + Cloud Security) quedó dividido en un archivo por mes real:
+
+Índice completo de las 4 unidades en [Overview-Teoria.md](Overview-Teoria.md).
+
+| Tramo | Archivo | Contenido |
+|---|---|---|
+| **25 ago – 1 sep** | Este documento | ISO 27001 (cláusulas 6–10 + PDCA) · Anexo A: panorama, organizativos, personas, físicos |
+| **2 – 29 sep** | [Unidad 1, parte 2](Unidad-1b-Riesgo-Cripto-Auditoria.md) | Anexo A (tecnológicos) · ISO 27005/27032 · criptografía · CVE/CVSS · auditoría · los 4 entregables · examen |
+| **30 sep – 24 oct** | [Unidad 2](Unidad-2-SOC-y-DFIR.md) | SOC/DFIR — SIEM, EDR, MITRE ATT&CK, NIST 800-61, informe de incidente |
+| **26 oct – 24 nov** | [Unidad 3](Unidad-3-Amenazas-y-Ataques.md) | Malware, ransomware, phishing, ingeniería social, BEC, amenazas internas |
+| **25 nov – 19 dic** | [Unidad 4](Unidad-4-Proteccion-Datos-y-Endpoints.md) | Protección de datos, DLP, cifrado, endpoints/EDR, identidad, Zero Trust |
+
+---
+
+*Documento creado el 2026-08-20, ampliado el 2026-08-23 con la extensión Cloud Security y los días de repaso/descanso, dividido el 2026-08-24 por mes real, como complemento operativo del plan de 4 meses.*
