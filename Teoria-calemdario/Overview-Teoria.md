@@ -1,11 +1,12 @@
-# Pista de Teoría — Overview general (25 ago – 19 dic 2026)
+# Pista de Teoría — Overview general (14 sep 2026 – 13 mar 2027)
 
-> **Replanteada el 2026-08-25.** Esta es la pista de **teoría y fundamentos de ciberseguridad**, complementaria a la pista de práctica en [HTB-Plan](../HTB-Plan/HTB-Plan-Overview.md).
+> **Replanteada el 2026-09-14.** Esta es la pista de **teoría y fundamentos de ciberseguridad**, complementaria a la pista de práctica en [HTB-Plan](../Fundamentos-Base/HTB-Plan-Overview.md).
 >
-> **Ritmo: 1 h/día · lunes a sábado · domingo descanso fijo.**
-> El HTB-Plan corre en paralelo lun–vie a 2 h/día. Los sábados solo hay teoría (1 h).
+> **Ritmo: 1 h/día · lunes a viernes · sábado y domingo descanso fijo.**
+> Cada tema de teoría y cada laboratorio ocupan un día independiente.
+> `[T]` = día de teoría · `[L]` = día de laboratorio (hora completa al artefacto).
 >
-> **Cierre: 19 de diciembre de 2026** — el mismo punto donde el HTB-Plan entra en pausa de fin de año.
+> **Cierre: 13 de marzo de 2027.**
 
 ---
 
@@ -13,22 +14,23 @@
 
 Los fundamentos que hacen que la práctica tenga sentido: normas, amenazas, controles y protección. No es contenido de laboratorio pesado — eso vive en el HTB-Plan.
 
-| Unidad | Período | Días | Contenido | Archivo |
-|---|---|---|---|---|
-| **1** | 25 ago – 28 sep | 30 | Fundamentos + **ISO 27001/27002/27005/27032**, SGSI, riesgo, criptografía, auditoría | [Parte 1](Unidad-1a-Fundamentos-e-ISO.md) · [Parte 2](Unidad-1b-Riesgo-Cripto-Auditoria.md) |
-| **2** | 29 sep – 22 oct | 21 | **SOC y DFIR**: SIEM, EDR/XDR, MITRE ATT&CK, NIST 800-61, respuesta a incidentes | [Unidad 2](Unidad-2-SOC-y-DFIR.md) |
-| **3** | 23 oct – 21 nov | 26 | **Amenazas**: malware, ransomware, phishing, ingeniería social, BEC, amenazas internas | [Unidad 3](Unidad-3-Amenazas-y-Ataques.md) |
-| **4** | 23 nov – 23 dic | 27 | **Protección**: datos, DLP, cifrado, **gestión de vulnerabilidades**, endpoints/EDR, **IAM (4 días)**, Zero Trust | [Unidad 4](Unidad-4-Proteccion-Datos-y-Endpoints.md) |
+| Unidad | Período | Contenido | Archivo |
+|---|---|---|---|
+| **1a** | 14 sep – 29 sep 2026 | ISO 27001 (cláusulas 6–10), Anexo A (temas 5–7) | [Unidad 1a](Unidad-1a-Fundamentos-e-ISO.md) |
+| **1b** | 30 sep – 18 nov 2026 | Anexo A (tema 8), ISO 27005/27032, criptografía, CVE/CVSS, auditoría, entregables | [Unidad 1b](Unidad-1b-Riesgo-Cripto-Auditoria.md) |
+| **2** | 19 nov – 30 dic 2026 | SOC y DFIR: SIEM, EDR/XDR, MITRE ATT&CK, Wazuh, NIST 800-61 | [Unidad 2](Unidad-2-SOC-y-DFIR.md) |
+| **3** | 31 dic 2026 – 10 feb 2027 | Malware, ransomware, phishing, ingeniería social, BEC, threat intelligence | [Unidad 3](Unidad-3-Amenazas-y-Ataques.md) |
+| **4** | 11 feb – 13 mar 2027 | Protección de datos, gestión de vulnerabilidades, endpoints/EDR, IAM, Zero Trust | [Unidad 4](Unidad-4-Proteccion-Datos-y-Endpoints.md) |
 
-**Total: 104 días de teoría** (lun–sáb), con **un laboratorio corto por día** (LAB-01 a LAB-101), dos entregables (análisis de riesgo ISO 27005 e informe de incidente NIST 800-61) y un examen por unidad.
+**Total: 104 días de teoría** (lun–vie), con **un laboratorio corto por día** (LAB-01 a LAB-101), dos entregables (análisis de riesgo ISO 27005 e informe de incidente NIST 800-61) y un examen por unidad.
 
-> **Ampliación del 2026-08-25 (Opción B):** la Unidad 4 sumó **+2 días de gestión de vulnerabilidades** y **+3 días de IAM** (de 1 a 4), porque IAM es la habilidad nº1 de Cloud Security y el HTB-Plan gira en torno a ella. Con eso el track cierra el **23 de diciembre** en vez del 19.
+> **Ampliación (Opción B):** la Unidad 4 sumó **+2 días de gestión de vulnerabilidades** y **+3 días de IAM** (de 1 a 4), porque IAM es la habilidad nº1 de Cloud Security y el HTB-Plan gira en torno a ella.
 
 ### Temas de la taxonomía IBM que quedaron **fuera** a propósito
 
 | Tema | Por qué |
 |---|---|
-| Seguridad en la nube | Es el destino del [HTB-Plan](../HTB-Plan/HTB-Plan-Overview.md) (Fases 3–4) con laboratorios AWS reales — no se duplica aquí |
+| Seguridad en la nube | Es el destino del [HTB-Plan](../Fundamentos-Base/HTB-Plan-Overview.md) (Fases 3–4) con laboratorios AWS reales — no se duplica aquí |
 | Seguridad de infraestructuras | Cubierto en paralelo por el CCNA_v2 (redes) |
 | Otros ciberataques (SQLi, XSS, DDoS) | Ya conocidos desde el perfil de desarrollador; se tocan en el HTB-Plan DevSecOps |
 | Seguridad ofensiva | Descartada al priorizar SOC + Cloud sobre pentesting |
@@ -69,7 +71,7 @@ Gmail ya no acepta la contraseña normal desde scripts. Necesitas una **contrase
 
 ## Método de estudio
 
-El método de triangulación completo está en [Mes-1, Parte 2](Unidad-1a-Fundamentos-e-ISO.md#parte-2--el-método-triangular-cada-tema-con-tres-fuentes). En una hora:
+El método de triangulación completo está en [Unidad 1a](Unidad-1a-Fundamentos-e-ISO.md#parte-2--el-método-triangular-cada-tema-con-tres-fuentes). En una hora:
 
 ```
 00:00–00:05   Repaso relámpago del tema de ayer, de memoria
@@ -85,7 +87,7 @@ Los días marcados 🐍 o 🔁 son de laboratorio: la práctica ocupa casi toda 
 
 ## Reglas
 
-1. **Domingos: descanso fijo, sin excepciones.** Sábados sí se estudia (1 h de teoría, sin HTB).
+1. **Sábados y domingos: descanso fijo, sin excepciones.**
 2. Un día perdido no se recupera acumulando — sáltalo y sigue.
 3. Los entregables los redactas tú; la revisión es de auditor, no de redactor.
 4. Todo script acaba en GitHub con un README que explique el concepto de seguridad que ilustra.
@@ -105,4 +107,4 @@ Los días marcados 🐍 o 🔁 son de laboratorio: la práctica ocupa casi toda 
 
 ---
 
-*Creado el 2026-08-25 al reorientar la pista de Calendario-Mes hacia teoría y fundamentos, con sábados incluidos y laboratorios de automatización.*
+*Replanteado el 2026-09-14: ritmo cambiado a lun–vie (sáb–dom descanso fijo), arranque 14 sep 2026, cierre 4 feb 2027.*
